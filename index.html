@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Brain Protein & Phosphosite Heatmap Viewer</title>
+  <title>SPOTTER | Brain Protein & Phosphosite Heatmap Viewer</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbarLeft">
       <div class="title">Brain Protein & Phosphosite Heatmap Viewer</div>
-      <div class="subtitle">Search for proteins to visualize global and phosphosite-specific expression across brain regions.</div>
-      <div id="status" class="status">Loading…</div>
+      <div class="subtitle">Explore relative protein and phosphosite abundance across ten mouse brain regions.</div>
+      <div id="status" class="status" role="status" aria-live="polite">Loading…</div>
     </div>
     <button id="themeToggle" class="themeToggle" aria-label="Toggle light/dark mode">
       <span class="themeIcon">☀️</span>
@@ -33,7 +33,7 @@
         <select id="siteDropdown">
           <option value="">Select phosphosite...</option>
         </select>
-        <div class="hint" id="siteHint">Select a specific phosphorylation site to visualize.</div>
+        <div class="hint" id="siteHint">Select a specific site for interpretation; the combined view averages available site values within each region.</div>
       </div>
 
       <div id="proteinMetadata" class="field proteinInfo" style="display:none;">
@@ -61,7 +61,7 @@
           <option value="raw" selected>raw</option>
           <option value="zscore">z-score</option>
         </select>
-        <div class="hint">Transforms apply across regions for the selected data.</div>
+        <div class="hint">Raw displays supplied values without further transformation. Z-scores are calculated separately for each profile across regions.</div>
       </div>
 
       <div class="field">
@@ -81,7 +81,7 @@
           <div id="legendMin" class="hint">–</div>
           <div id="legendMax" class="hint" style="text-align:right;">–</div>
         </div>
-        <div class="hint">NA values are shown in grey.</div>
+        <div class="hint">Shared range spans both displayed profiles. Grey indicates missing or undefined values. Colors do not measure phosphorylation occupancy.</div>
       </div>
 
       <div class="field">

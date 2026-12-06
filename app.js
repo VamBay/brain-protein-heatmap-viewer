@@ -396,6 +396,7 @@ function applyHeatmapToViewer(values, viewerType, hasData, vmin, vmax){
     // Show all regions as NA (grey)
     for(const [region, elements] of regionElements){
       for(const el of elements){
+      if(!el || !el.style) continue;
         el.style.fill = "rgb(155,155,155)";
         el.style.opacity = state.alpha;
       }
@@ -436,6 +437,7 @@ function applyHeatmapToViewer(values, viewerType, hasData, vmin, vmax){
     }
     
     for(const el of elements){
+      if(!el || !el.style) continue;
       el.style.fill = color;
       el.style.opacity = state.alpha;
     }
@@ -477,7 +479,7 @@ function buildRegionElementIndex(svg, regionElements){
   const all = svg.querySelectorAll("[id]");
   for(const el of all){
     const id = el.getAttribute("id");
-    if(!id) continue;
+    if(!id || !el.style || !["path","polygon","polyline","rect","circle","ellipse","g"].includes(el.localName)) continue;
     const base = baseRegionId(id);
     if(!base) continue;
     if(!regionElements.has(base)) regionElements.set(base, []);

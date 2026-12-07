@@ -1,6 +1,6 @@
 # Brain Protein & Phosphosite Dual Heatmap Viewer
 
-An interactive web-based visualization tool for exploring **global protein** and **phosphosite-specific** expression levels across different brain regions. This viewer allows researchers to visualize proteomics data on dual brain atlases with intuitive color-coded heatmaps.
+An interactive web-based visualization tool for exploring **global protein** and **phosphosite-specific** relative abundance profiles across different brain regions. This viewer allows researchers to visualize proteomics data on dual brain atlases with intuitive color-coded heatmaps.
 
 🚀 **[Live Demo](https://vambay.github.io/brain-protein-heatmap-viewer/)**
 
@@ -9,13 +9,13 @@ An interactive web-based visualization tool for exploring **global protein** and
 
 ### 🧠 Dual Brain Visualization
 - **Side-by-side viewers** for global protein and phosphosite data
-- **Synchronized color scale** based on global protein values
+- **Synchronized color scale** spanning both displayed profiles
 - **Independent pan and zoom** for each brain atlas
 
 ### 🎨 Advanced Visualization
 - **Plasma Color Scheme**: Perceptually uniform color scale for accurate data visualization
-- **Unified Color Scale**: Both viewers use the same scale for direct comparison
-- **Multiple Transformations**: View data as raw values, log2, or z-score normalized
+- **Unified Color Scale**: Both viewers use the same scale for visual comparison of displayed values
+- **Multiple Transformations**: View data as supplied values or within-profile z-scores
 - **Adjustable Opacity**: Fine-tune visualization with alpha slider
 
 ### 🔍 Powerful Search
@@ -104,7 +104,6 @@ brain-protein-heatmap-viewer/
 ├── data_protein_simple.csv      # Global protein expression data
 ├── data_phospho_simple.csv      # Phosphosite expression data
 ├── brain.svg                    # Brain atlas SVG
-├── process_data.py              # Data processing script (optional)
 ├── README.md                    # This file
 ├── LICENSE                      # MIT License
 └── .gitignore                   # Git ignore file
@@ -148,11 +147,7 @@ Update both this function and the CSS gradient in `style.css` (line 73).
 ### Using Your Own Data
 
 1. **Prepare your data** in the format shown above
-2. **Run the processing script**:
-   ```bash
-   python process_data.py
-   ```
-3. **Replace** `data_protein_simple.csv` and `data_phospho_simple.csv`
+2. **Replace** `data_protein_simple.csv` and `data_phospho_simple.csv`
 
 ### Using a Different Brain Atlas
 
@@ -180,10 +175,7 @@ Requires a modern browser with ES6+ support.
 ## 📖 How It Works
 
 ### Unified Color Scale
-The color scale is **determined by global protein values**, ensuring both viewers are directly comparable:
-1. Calculate min/max from global protein data
-2. Apply same color range to both viewers
-3. This reveals if phosphosites are higher/lower than global levels
+The shared color scale spans finite values from both displayed profiles, including phosphosite-only proteins. Z-score mode uses a symmetric range around zero. Each profile is standardized separately across regions. Raw mode displays the supplied CSV values without further transformation; it does not imply unprocessed reporter intensities. Missing or undefined values appear grey. Comparing colors does not establish phosphorylation occupancy or protein-adjusted phosphorylation. The combined site view is a descriptive mean of available sites, not a site-specific measurement.
 
 ### Region Matching
 The viewer intelligently matches CSV column names to SVG element IDs:
@@ -232,6 +224,11 @@ If you use this tool in your research, please cite:
 ```
 
 ## 🔄 Changelog
+
+### Viewer revision (2026-12-05)
+- Shared scale includes both displayed profiles; symmetric z-score range.
+- Missing-value rendering and interpretation clarified.
+- Existing CSV datasets and brain atlas retained; no manuscript-revision dataset replacement claimed.
 
 ### Version 2.0.0 (2026-01-30) - Dual Viewer Release
 - ✨ Added dual side-by-side brain viewers

@@ -345,19 +345,17 @@ function applyHeatmaps(){
     phosphoData = state.phosphoRows.find(r => r.phosphosite === state.currentSite);
   }
   
-  // Calculate unified color scale based on GLOBAL PROTEIN values
-  let vmin = -Infinity;
-  let vmax = Infinity;
-  
-  if(proteinData){
-    const proteinTransformed = getTransformedValues(proteinData.values);
-    const proteinFinite = proteinTransformed.filter(v => isFinite(v));
-    if(proteinFinite.length > 0){
-      vmin = Math.min(...proteinFinite);
-      vmax = Math.max(...proteinFinite);
-    }
+  // Shared scale spans both displayed profiles, including phosphosite-only proteins.
+  const finite = [proteinData, phosphoData].filter(Boolean)
+    .flatMap(d => getTransformedValues(d.values)).filter(Number.isFinite);
+  let vmin = finite.length ? Math.min(...finite) : NaN;
+  let vmax = finite.length ? Math.max(...finite) : NaN;
+  if ($("#transformSelect").value === "zscore" && finite.length) {
+    const bound = Math.max(Math.abs(vmin), Math.abs(vmax));
+    vmin = -bound;
+    vmax = bound;
   }
-  
+
   // Update legend with global protein scale
   $("#legendMin").textContent = isFinite(vmin) ? vmin.toFixed(3) : "—";
   $("#legendMax").textContent = isFinite(vmax) ? vmax.toFixed(3) : "—";
@@ -413,11 +411,13 @@ function applyHeatmapToViewer(values, viewerType, hasData, vmin, vmax){
   if(!isFinite(vmin) || !isFinite(vmax)){
     const finiteVals = transformed.filter(v => isFinite(v));
     if(finiteVals.length === 0){
-      valuesPanel.innerHTML = '<div class="hint">All values are NA</div>';
-      return;
+      vmin = NaN;
+      vmax = NaN;
     }
-    vmin = Math.min(...finiteVals);
-    vmax = Math.max(...finiteVals);
+    if (finiteVals.length) {
+      vmin = Math.min(...finiteVals);
+      vmax = Math.max(...finiteVals);
+    }
   }
   
   // Apply colors to regions
